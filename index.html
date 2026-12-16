@@ -2,142 +2,397 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>مينا الأمير – تسجيل الفلوس</title>
-<meta name="claude:search" content="تطبيق بسيط على الموبايل لتسجيل المدفوعات في محل مجوهرات. يسجل المبلغ حسب الحساب التجاري أو انستا باي أو المحفظة الإلكترونية أو مكنة فوري، ويسجل الاستلام والتحويل (الشراء من زبون) ويعرض الصافي لكل وسيلة وإجمالي اليوم. شبيه بكشكول حسابات رقمي.">
+<title>مجوهرات مينا الأمير – أسعار الذهب</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--bg:#faf6ee;--card:#fff;--tx:#2a2418;--mut:#7a6f5a;--gold:#b8892b;--gold2:#8a6414;--line:#e8dfca;--red:#b3261e;--on:#fff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171410;--card:#221e17;--tx:#f3ead6;--mut:#a89c82;--gold:#d4a848;--gold2:#e6c070;--line:#3a3325;--red:#f2938c;--on:#171410;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171410;--card:#221e17;--tx:#f3ead6;--mut:#a89c82;--gold:#d4a848;--gold2:#e6c070;--line:#3a3325;--red:#f2938c;--on:#171410;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px}
-main{max-width:520px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0 14px;text-align:center;color:var(--gold2)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
-.total{text-align:center;background:var(--gold);color:var(--on);border:0}
-.total small{display:block;opacity:.85;font-size:14px}
-.total b{font-size:34px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
-.grid .card{margin:0;padding:10px 6px;text-align:center}
-.grid small{display:block;color:var(--mut);font-size:13px;min-height:34px}
-.grid b{font-size:18px}
-.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
-.m{border:2px solid var(--line);background:var(--bg);color:var(--tx);border-radius:12px;padding:12px 4px;font:inherit;font-size:15px;cursor:pointer}
-.m.sel{border-color:var(--gold);background:var(--gold);color:var(--on);font-weight:700}
-input{width:100%;font:inherit;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--tx);margin-bottom:10px}
-input#amt{font-size:26px;text-align:center}
-.save{width:100%;border:0;border-radius:12px;padding:15px;font:inherit;font-size:19px;font-weight:700;background:var(--gold2);color:var(--on);cursor:pointer}
-.err{color:var(--red);text-align:center;min-height:22px;margin:0 0 6px;font-size:15px}
-.tabs{display:flex;gap:8px;margin-bottom:10px}
-.tabs button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
-.tabs button.sel{border-color:var(--gold);font-weight:700}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-.row .i{flex:1;min-width:0}
-.row .i div{overflow-wrap:anywhere}
-.row .i small{color:var(--mut)}
-.row b{white-space:nowrap}
-.del{border:1px solid var(--line);background:none;color:var(--red);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
-.empty{text-align:center;color:var(--mut);padding:14px}
-.m.sel.o{background:var(--red);border-color:var(--red)}
-</style>
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="أسعار الذهب في السوق المصري لكل عيار، بتحديث تلقائي، من مجوهرات مينا الأمير.">
 <meta name="theme-color" content="#b8892b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --bg:#faf6ee;--card:#fff;--tx:#2a2418;--mut:#7a6f5a;--gold:#b8892b;--gold2:#8a6414;
+  --line:#e8dfca;--red:#b3261e;--redbg:#fdecea;--amber:#8a6414;--amberbg:#fdf3dc;--ok:#2e7d32;--on:#fff;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14110d;--card:#201b14;--tx:#f3ead6;--mut:#a89c82;--gold:#d4a848;--gold2:#e6c070;
+  --line:#3a3325;--red:#f2938c;--redbg:#3a1d1a;--amber:#e6c070;--amberbg:#332a14;--ok:#7cc47f;--on:#14110d;color-scheme:dark}
+}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.5;
+  padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px));
+  padding-top:calc(14px + env(safe-area-inset-top,0px));
+  max-width:560px;margin:0 auto;
+  -webkit-text-size-adjust:100%;
+}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header.top img{width:44px;height:44px;border-radius:12px;flex:0 0 auto}
+header.top h1{font-size:17.5px;margin:0;font-weight:800;letter-spacing:0}
+header.top p{margin:0;font-size:12px;color:var(--mut)}
+.spacer{flex:1}
+button.refresh{
+  border:1px solid var(--line);background:var(--card);color:var(--tx);
+  border-radius:999px;padding:8px 12px;font-size:13px;font-family:inherit;
+  display:flex;align-items:center;gap:6px;cursor:pointer;
+}
+button.refresh svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:2.2}
+button.refresh:active{transform:scale(.97)}
+body.busy button.refresh svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.pill{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--mut);
+  background:var(--card);margin-bottom:10px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut);flex:0 0 auto}
+.dot.open{background:var(--ok);box-shadow:0 0 0 3px rgba(46,125,50,.16)}
+.dot.closed{background:var(--gold)}
+
+.localnote{font-size:12px;color:var(--mut);text-align:center;margin:-2px 4px 10px;line-height:1.5}
+.banner{border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px;line-height:1.55}
+.banner.err{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+.banner.warn{background:var(--amberbg);color:var(--amber);border:1px solid var(--amber)}
+.banner b{font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--mut);font-weight:600}
+
+.hero{padding:16px 14px 14px;background:linear-gradient(160deg,var(--card),var(--card))}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.hero-k{font-size:14px;font-weight:700;color:var(--gold2)}
+.hero-tag{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.hero-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hero-nums>div{background:rgba(184,137,43,.07);border:1px solid var(--line);border-radius:14px;padding:10px}
+@media (prefers-color-scheme:dark){.hero-nums>div{background:rgba(212,168,72,.08)}}
+.hero-nums .lbl{display:block;font-size:11.5px;color:var(--mut);margin-bottom:2px}
+.hero-nums .val{font-size:27px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;display:block;line-height:1.2}
+.hero-nums .val small{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0}
+.hero-note{font-size:11.5px;color:var(--mut);margin-top:10px}
+
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .k{font-size:15px;font-weight:700}
+.row .k small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.row .v{text-align:left;font-variant-numeric:tabular-nums;line-height:1.35}
+.row .v b{font-size:18px;font-weight:800;display:block}
+.row .v i{font-style:normal;font-size:12px;color:var(--mut);display:block}
+.lbls{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);padding-bottom:6px}
+.lbls .v{width:auto;text-align:left}
+
+.global{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.global>div{border:1px solid var(--line);border-radius:14px;padding:10px}
+.global .lbl{display:block;font-size:11.5px;color:var(--mut)}
+.global .val{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.global .sub{font-size:11px;color:var(--mut)}
+
+footer{font-size:11.5px;color:var(--mut);text-align:center;line-height:1.7;padding:4px 2px 0}
+footer a{color:var(--gold2);text-decoration:none;border-bottom:1px dotted var(--gold)}
+.upd{font-size:12.5px;color:var(--tx);text-align:center;margin-bottom:4px}
+.upd b{font-variant-numeric:tabular-nums}
+.dim .val,.dim .row .v b,.dim .row .v i{opacity:.45}
+</style>
 </head>
 <body>
-<main>
-<h1>💎 مينا الأمير</h1>
 
-<div class="card total"><small id="tl">إجمالي النهارده</small><b id="gt">0</b> <span>جنيه</span></div>
-<div class="grid" id="sums"></div>
+<header class="top">
+  <img src="icon-192.png" alt="">
+  <div>
+    <h1>مجوهرات مينا الأمير</h1>
+    <p>أسعار الذهب في السوق المصري</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="refresh" id="refreshBtn" aria-label="تحديث">
+    <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+    تحديث
+  </button>
+</header>
 
-<div class="card">
-  <div class="methods" id="types"></div>
-  <div class="methods" id="methods"></div>
-  <input id="amt" type="number" inputmode="decimal" placeholder="المبلغ" min="0">
-  <input id="note" type="text" placeholder="ملاحظة (اسم العميل / القطعة) – اختياري">
-  <p class="err" id="err"></p>
-  <button class="save" id="save">تسجيل</button>
+<div class="pill" id="mkt"><span class="dot" id="mktDot"></span><span id="mktTxt">بيتحدّث…</span></div>
+
+<div class="localnote">سعر السوق المصري المحلي، نفس اللي في سوق الذهب — مش السعر العالمي محوّل للجنيه</div>
+
+<div id="banner" class="banner" hidden></div>
+
+<div id="prices" class="dim">
+
+  <section class="card hero">
+    <div class="hero-top">
+      <span class="hero-k">عيار 21</span>
+      <span class="hero-tag">المرجع في السوق</span>
+    </div>
+    <div class="hero-nums">
+      <div>
+        <span class="lbl">بيع للزبون</span>
+        <span class="val"><span id="h21buy">—</span> <small>ج.م / جرام</small></span>
+      </div>
+      <div>
+        <span class="lbl">شراء من الزبون</span>
+        <span class="val"><span id="h21sell">—</span> <small>ج.م / جرام</small></span>
+      </div>
+    </div>
+    <div class="hero-note" id="sess">اليوم: افتتاح — · أعلى — · أقل —</div>
+  </section>
+
+  <section class="card">
+    <h2>باقي الأعيرة (ج.م / جرام)</h2>
+    <div class="lbls"><span>العيار</span><span class="v">بيع للزبون · شراء من الزبون</span></div>
+    <div id="karatList"></div>
+    <div class="row">
+      <span class="k">جنيه الذهب <small>٨ جرام عيار ٢١</small></span>
+      <span class="v"><b id="poundBuy">—</b><i id="poundSell">—</i></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>السعر العالمي والدولار</h2>
+    <div class="global">
+      <div>
+        <span class="lbl">الأونصة (دولار)</span>
+        <span class="val" id="ozUsd">—</span>
+        <span class="sub" id="ozEgp">—</span>
+      </div>
+      <div>
+        <span class="lbl">سعر الدولار</span>
+        <span class="val" id="fxRate">—</span>
+        <span class="sub">ج.م لكل دولار · تحديث يومي</span>
+      </div>
+      <div>
+        <span class="lbl">دولار الصاغة (محسوب)</span>
+        <span class="val" id="goldDollar">—</span>
+        <span class="sub">الدولار اللي بتدل عليه أسعارنا</span>
+      </div>
+      <div>
+        <span class="lbl">تغيّر عيار 21</span>
+        <span class="val" id="chg21">—</span>
+        <span class="sub">عن إغلاق أمس</span>
+      </div>
+    </div>
+  </section>
+
 </div>
 
-<div class="tabs">
-  <button id="t1" class="sel">النهارده</button>
-  <button id="t2">الكل</button>
-</div>
-<div class="card" id="list"></div>
-</main>
+<div class="upd" id="updLine">آخر تحديث: —</div>
+
+<footer>
+  الأسعار للجرام الخام <b>بدون مصنعية</b>، استرشادية للسوق ومش سعر محل بعينه.<br>
+  المصدر: <a href="https://gramaty.app/prices" target="_blank" rel="noopener">جراماتي (gramaty.app)</a> · رخصة CC BY 4.0<br>
+  <span id="tryLine">آخر محاولة تحديث: —</span>
+</footer>
 
 <script>
-var METHODS=[{id:"biz",name:"الحساب التجاري"},{id:"insta",name:"انستا باي"},{id:"wallet",name:"محفظة إلكترونية"},{id:"fawry",name:"مكنة فوري"}];
-var KEY="mina-el-amir-entries";
-var entries=[],sel="biz",typ="in",view="today",armed=null;
+(function(){
+'use strict';
 
-function load(){try{var r=localStorage.getItem(KEY);if(r)entries=JSON.parse(r)||[]}catch(e){entries=[]}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}}
-function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function fmt(n){return Number(n).toLocaleString("ar-EG",{maximumFractionDigits:2})}
-function mname(id){for(var i=0;i<METHODS.length;i++)if(METHODS[i].id===id)return METHODS[i].name;return id}
+var SRC='https://api.gramaty.app/v1/latest.json';
+var XAU='https://api.gold-api.com/price/XAU';
+var FX='https://open.er-api.com/v6/latest/USD';
+var REFRESH_MS=60000, OZ=31.1034768, LS='ma_gold_v1';
+
+var nf0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+var nf2=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+var nf1=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+var state={g:null,ounce:null,fx:null,lastTry:null,err:null,busy:false};
+
 function $(id){return document.getElementById(id)}
+function set(id,v){var e=$(id); if(e&&e.textContent!==v) e.textContent=v}
+function num(v){return (typeof v==='number'&&isFinite(v))?nf0.format(Math.round(v)):'—'}
 
-function drawMethods(){
-  var box=$("methods");box.innerHTML="";
-  METHODS.forEach(function(m){
-    var b=document.createElement("button");b.className="m"+(m.id===sel?" sel":"");b.textContent=m.name;
-    b.onclick=function(){sel=m.id;drawMethods()};box.appendChild(b);
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify({g:state.g,ounce:state.ounce,fx:state.fx,lastTry:state.lastTry}))}catch(e){}
+}
+function load(){
+  try{
+    var s=JSON.parse(localStorage.getItem(LS)||'null');
+    if(s&&s.g&&s.g.prices){state.g=s.g;state.ounce=s.ounce||null;state.fx=s.fx||null;state.lastTry=s.lastTry||null;return true}
+  }catch(e){}
+  return false;
+}
+
+function cairoHHMM(d){
+  try{
+    return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+  }catch(e){return ''}
+}
+function cairoClock(d){
+  try{
+    return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
+  }catch(e){return d.toLocaleTimeString()}
+}
+function marketOpen(d){var t=cairoHHMM(d);return t>='11:00'}
+
+function plural(n,one,two,few,many){
+  if(n===1)return one;
+  if(n===2)return two;
+  if(n>=3&&n<=10)return n+' '+few;
+  return n+' '+many;
+}
+function agoText(sec){
+  if(sec<15)return 'دلوقتي';
+  if(sec<60)return 'منذ '+plural(sec,'ثانية','ثانيتين','ثواني','ثانية');
+  var m=Math.floor(sec/60);
+  if(m<60)return 'منذ '+plural(m,'دقيقة','دقيقتين','دقائق','دقيقة');
+  var h=Math.floor(m/60);
+  if(h<24)return 'منذ '+plural(h,'ساعة','ساعتين','ساعات','ساعة');
+  return 'منذ '+plural(Math.floor(h/24),'يوم','يومين','أيام','يوم');
+}
+
+function jget(url,ms){
+  return new Promise(function(resolve,reject){
+    var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    var to=setTimeout(function(){if(ctrl)ctrl.abort();reject(new Error('timeout'))},ms||10000);
+    var opt={cache:'no-store',headers:{'Accept':'application/json'}};
+    if(ctrl)opt.signal=ctrl.signal;
+    fetch(url,opt).then(function(r){
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(j){clearTimeout(to);resolve(j)},function(e){clearTimeout(to);reject(e)});
   });
 }
 
+/* ---------- render ---------- */
 function render(){
-  var shown=entries.filter(function(e){return view==="all"||e.date===today()});
-  var sums={biz:0,insta:0,wallet:0,fawry:0},total=0;
-  shown.forEach(function(e){var sg=e.type==="out"?-1:1;sums[e.method]=(sums[e.method]||0)+sg*e.amount;total+=sg*e.amount});
-  $("gt").textContent=fmt(total);
-  $("tl").textContent=view==="all"?"الصافي (الكل)":"الصافي النهارده";
-  var s=$("sums");s.innerHTML="";
-  METHODS.forEach(function(m){
-    var c=document.createElement("div");c.className="card";
-    var sm=document.createElement("small");sm.textContent=m.name;
-    var b=document.createElement("b");b.textContent=fmt(sums[m.id]||0);
-    c.appendChild(sm);c.appendChild(b);s.appendChild(c);
+  var g=state.g;
+  var prices=g&&g.prices?g.prices:null;
+  var list=$('karatList');
+  var others=[24,22,18,14];
+
+  if(prices){
+    var k21=prices['21']||{};
+    set('h21buy',num(k21.buy));
+    set('h21sell',num(k21.sell));
+
+    var html='';
+    for(var i=0;i<others.length;i++){
+      var k=others[i],p=prices[String(k)];
+      if(!p)continue;
+      html+='<div class="row"><span class="k">عيار '+k+'</span>'+
+            '<span class="v"><b>'+num(p.buy)+'</b><i>'+num(p.sell)+'</i></span></div>';
+    }
+    if(list.innerHTML!==html)list.innerHTML=html;
+
+    var pd=prices.gold_pound;
+    set('poundBuy',pd?num(pd.buy):'—');
+    set('poundSell',pd?num(pd.sell):'—');
+
+    var s=g.session_21k||{};
+    set('sess','اليوم: افتتاح '+num(s.open)+' · أعلى '+num(s.high)+' · أقل '+num(s.low));
+
+    var chg=null;
+    if(typeof s.open==='number'&&typeof k21.buy==='number')chg=k21.buy-s.open;
+    if(chg===null)set('chg21','—');
+    else if(chg===0)set('chg21','زي الافتتاح');
+    else set('chg21',(chg>0?'طالع ':'نازل ')+nf0.format(Math.abs(chg)));
+
+    set('ozUsd',state.ounce?'$'+nf2.format(state.ounce.usd):'—');
+    var fx=state.fx?state.fx.egp:null;
+    set('ozEgp',(state.ounce&&fx)?('≈ '+num(state.ounce.usd*fx)+' ج.م'):'مش متاح');
+    set('fxRate',fx?nf2.format(fx):'—');
+    set('goldDollar',(prices['24']&&state.ounce&&state.ounce.usd)?nf1.format(prices['24'].buy*OZ/state.ounce.usd)+' ج.م':'—');
+  }
+
+  var fresh=!!prices&&!state.err;
+  $('prices').classList.toggle('dim',!fresh);
+}
+
+/* ---------- status ---------- */
+function updateStatus(){
+  var now=new Date();
+  var banner=$('banner'), mktTxt=$('mktTxt'), mktDot=$('mktDot');
+  var open=marketOpen(now);
+  mktDot.className='dot '+(open?'open':'closed');
+  mktTxt.textContent=open?'السوق مفتوح':'السوق مقفول · آخر سعر إغلاق';
+
+  var checkedAt=state.g&&state.g.checked_at?new Date(state.g.checked_at):null;
+  var ageMin=checkedAt?(now-checkedAt)/60000:null;
+
+  var cls='',msg='';
+  if(state.err&&state.g&&checkedAt){
+    cls='err';
+    msg='<b>مش قادر أوصل للمصدر دلوقتي.</b> الأرقام اللي فوق آخر سعر معروف من '+cairoClock(checkedAt)+' ومش محدّثة.';
+  }else if(state.err){
+    cls='err';
+    msg='<b>مش قادر أجيب الأسعار.</b> اتأكد من الإنترنت واضغط تحديث.';
+  }else if(!state.g){
+    cls='warn';
+    msg='بيجيب الأسعار دلوقتي…';
+  }else if(open&&ageMin!==null&&ageMin>10){
+    cls='warn';
+    msg='<b>المصدر ما أكّدش السعر من '+Math.round(ageMin)+' دقيقة.</b> آخر تأكيد '+cairoClock(checkedAt)+'.';
+  }
+
+  if(msg){banner.hidden=false;banner.className='banner '+cls;if(banner.innerHTML!==msg)banner.innerHTML=msg}
+  else{banner.hidden=true;banner.className='banner'}
+
+  if(checkedAt){
+    set('updLine','آخر تحديث: '+cairoClock(checkedAt)+' · '+agoText(Math.max(0,Math.floor((now-checkedAt)/1000))));
+  }else{
+    set('updLine','آخر تحديث: —');
+  }
+  if(state.lastTry){
+    set('tryLine','آخر محاولة من التطبيق: '+cairoClock(new Date(state.lastTry)));
+  }
+}
+
+/* ---------- fetch ---------- */
+function refresh(){
+  if(state.busy)return;
+  state.busy=true;
+  document.body.classList.add('busy');
+
+  var p1=jget(SRC,12000).then(function(g){
+    if(!g||!g.prices||!g.prices['21']||typeof g.prices['21'].buy!=='number')throw new Error('bad payload');
+    state.g=g;state.err=null;
+  }).catch(function(e){
+    state.err=(e&&e.message)?e.message:'failed';
   });
-  var l=$("list");l.innerHTML="";
-  if(!shown.length){var d=document.createElement("div");d.className="empty";d.textContent="لسه مفيش تسجيلات";l.appendChild(d);return}
-  shown.slice().reverse().forEach(function(e){
-    var r=document.createElement("div");r.className="row";
-    var i=document.createElement("div");i.className="i";
-    var a=document.createElement("div");a.textContent=(e.type==="out"?"تحويل – ":"")+mname(e.method)+(e.note?" – "+e.note:"");
-    var sm=document.createElement("small");sm.textContent=e.date;
-    i.appendChild(a);i.appendChild(sm);
-    var amt=document.createElement("b");amt.textContent=(e.type==="out"?"− ":"+ ")+fmt(e.amount);if(e.type==="out")amt.style.color="var(--red)";
-    var x=document.createElement("button");x.className="del";x.textContent=armed===e.id?"تأكيد المسح؟":"مسح";
-    x.onclick=function(){
-      if(armed===e.id){entries=entries.filter(function(k){return k.id!==e.id});armed=null;persist()}
-      else{armed=e.id}
-      render();
-    };
-    r.appendChild(i);r.appendChild(amt);r.appendChild(x);l.appendChild(r);
+
+  var p2=jget(XAU,8000).then(function(o){
+    if(o&&typeof o.price==='number')state.ounce={usd:o.price,at:o.updatedAt||null};
+  }).catch(function(){});
+
+  var p3=jget(FX,8000).then(function(f){
+    if(f&&f.rates&&typeof f.rates.EGP==='number')state.fx={egp:f.rates.EGP,at:f.time_last_update_utc||null};
+  }).catch(function(){});
+
+  Promise.all([p1,p2,p3]).then(function(){
+    state.lastTry=new Date().toISOString();
+    state.busy=false;
+    document.body.classList.remove('busy');
+    save();render();updateStatus();
   });
 }
 
-$("save").onclick=function(){
-  var v=parseFloat($("amt").value);
-  if(!(v>0)){$("err").textContent="اكتب المبلغ الأول";return}
-  $("err").textContent="";
-  entries.push({id:Date.now()+Math.random().toString(36).slice(2,6),date:today(),method:sel,type:typ,amount:v,note:$("note").value.trim()});
-  persist();$("amt").value="";$("note").value="";armed=null;render();
-};
-$("t1").onclick=function(){view="today";$("t1").className="sel";$("t2").className="";render()};
-$("t2").onclick=function(){view="all";$("t2").className="sel";$("t1").className="";render()};
+/* ---------- boot ---------- */
+load();
+render();
+updateStatus();
+refresh();
 
-function drawTypes(){var box=$("types");box.innerHTML="";[["in","استلام فلوس"],["out","تحويل فلوس (شراء)"]].forEach(function(t){var b=document.createElement("button");b.className="m"+(t[0]===typ?" sel":"")+(t[0]==="out"?" o":"");b.textContent=t[1];b.onclick=function(){typ=t[0];drawTypes()};box.appendChild(b)});$("save").textContent=typ==="out"?"تسجيل التحويل":"تسجيل"}
-load();drawTypes();drawMethods();render();
-</script>
-<script>
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+$('refreshBtn').addEventListener('click',function(){refresh()});
+
+setInterval(function(){updateStatus()},1000);
+setInterval(function(){refresh()},REFRESH_MS);
+
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'){
+    var stale=!state.lastTry||(Date.now()-new Date(state.lastTry).getTime())>30000;
+    if(stale)refresh();
+  }
+});
+window.addEventListener('online',function(){refresh()});
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+})();
 </script>
 </body>
 </html>

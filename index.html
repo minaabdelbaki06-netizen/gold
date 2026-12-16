@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مينا الأمير – تسجيل الفلوس</title>
+<meta name="claude:search" content="تطبيق بسيط على الموبايل لتسجيل المدفوعات في محل مجوهرات. يسجل المبلغ حسب الحساب التجاري أو انستا باي أو المحفظة الإلكترونية أو مكنة فوري، ويسجل الاستلام والتحويل (الشراء من زبون) ويعرض الصافي لكل وسيلة وإجمالي اليوم. شبيه بكشكول حسابات رقمي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf6ee;--card:#fff;--tx:#2a2418;--mut:#7a6f5a;--gold:#b8892b;--gold2:#8a6414;--line:#e8dfca;--red:#b3261e;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171410;--card:#221e17;--tx:#f3ead6;--mut:#a89c82;--gold:#d4a848;--gold2:#e6c070;--line:#3a3325;--red:#f2938c;--on:#171410;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171410;--card:#221e17;--tx:#f3ead6;--mut:#a89c82;--gold:#d4a848;--gold2:#e6c070;--line:#3a3325;--red:#f2938c;--on:#171410;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 14px;text-align:center;color:var(--gold2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.total{text-align:center;background:var(--gold);color:var(--on);border:0}
+.total small{display:block;opacity:.85;font-size:14px}
+.total b{font-size:34px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.grid .card{margin:0;padding:10px 6px;text-align:center}
+.grid small{display:block;color:var(--mut);font-size:13px;min-height:34px}
+.grid b{font-size:18px}
+.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.m{border:2px solid var(--line);background:var(--bg);color:var(--tx);border-radius:12px;padding:12px 4px;font:inherit;font-size:15px;cursor:pointer}
+.m.sel{border-color:var(--gold);background:var(--gold);color:var(--on);font-weight:700}
+input{width:100%;font:inherit;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--tx);margin-bottom:10px}
+input#amt{font-size:26px;text-align:center}
+.save{width:100%;border:0;border-radius:12px;padding:15px;font:inherit;font-size:19px;font-weight:700;background:var(--gold2);color:var(--on);cursor:pointer}
+.err{color:var(--red);text-align:center;min-height:22px;margin:0 0 6px;font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.tabs button.sel{border-color:var(--gold);font-weight:700}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .i{flex:1;min-width:0}
+.row .i div{overflow-wrap:anywhere}
+.row .i small{color:var(--mut)}
+.row b{white-space:nowrap}
+.del{border:1px solid var(--line);background:none;color:var(--red);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:14px}
+.m.sel.o{background:var(--red);border-color:var(--red)}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#b8892b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<h1>💎 مينا الأمير</h1>
+
+<div class="card total"><small id="tl">إجمالي النهارده</small><b id="gt">0</b> <span>جنيه</span></div>
+<div class="grid" id="sums"></div>
+
+<div class="card">
+  <div class="methods" id="types"></div>
+  <div class="methods" id="methods"></div>
+  <input id="amt" type="number" inputmode="decimal" placeholder="المبلغ" min="0">
+  <input id="note" type="text" placeholder="ملاحظة (اسم العميل / القطعة) – اختياري">
+  <p class="err" id="err"></p>
+  <button class="save" id="save">تسجيل</button>
+</div>
+
+<div class="tabs">
+  <button id="t1" class="sel">النهارده</button>
+  <button id="t2">الكل</button>
+</div>
+<div class="card" id="list"></div>
+</main>
+
+<script>
+var METHODS=[{id:"biz",name:"الحساب التجاري"},{id:"insta",name:"انستا باي"},{id:"wallet",name:"محفظة إلكترونية"},{id:"fawry",name:"مكنة فوري"}];
+var KEY="mina-el-amir-entries";
+var entries=[],sel="biz",typ="in",view="today",armed=null;
+
+function load(){try{var r=localStorage.getItem(KEY);if(r)entries=JSON.parse(r)||[]}catch(e){entries=[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmt(n){return Number(n).toLocaleString("ar-EG",{maximumFractionDigits:2})}
+function mname(id){for(var i=0;i<METHODS.length;i++)if(METHODS[i].id===id)return METHODS[i].name;return id}
+function $(id){return document.getElementById(id)}
+
+function drawMethods(){
+  var box=$("methods");box.innerHTML="";
+  METHODS.forEach(function(m){
+    var b=document.createElement("button");b.className="m"+(m.id===sel?" sel":"");b.textContent=m.name;
+    b.onclick=function(){sel=m.id;drawMethods()};box.appendChild(b);
+  });
+}
+
+function render(){
+  var shown=entries.filter(function(e){return view==="all"||e.date===today()});
+  var sums={biz:0,insta:0,wallet:0,fawry:0},total=0;
+  shown.forEach(function(e){var sg=e.type==="out"?-1:1;sums[e.method]=(sums[e.method]||0)+sg*e.amount;total+=sg*e.amount});
+  $("gt").textContent=fmt(total);
+  $("tl").textContent=view==="all"?"الصافي (الكل)":"الصافي النهارده";
+  var s=$("sums");s.innerHTML="";
+  METHODS.forEach(function(m){
+    var c=document.createElement("div");c.className="card";
+    var sm=document.createElement("small");sm.textContent=m.name;
+    var b=document.createElement("b");b.textContent=fmt(sums[m.id]||0);
+    c.appendChild(sm);c.appendChild(b);s.appendChild(c);
+  });
+  var l=$("list");l.innerHTML="";
+  if(!shown.length){var d=document.createElement("div");d.className="empty";d.textContent="لسه مفيش تسجيلات";l.appendChild(d);return}
+  shown.slice().reverse().forEach(function(e){
+    var r=document.createElement("div");r.className="row";
+    var i=document.createElement("div");i.className="i";
+    var a=document.createElement("div");a.textContent=(e.type==="out"?"تحويل – ":"")+mname(e.method)+(e.note?" – "+e.note:"");
+    var sm=document.createElement("small");sm.textContent=e.date;
+    i.appendChild(a);i.appendChild(sm);
+    var amt=document.createElement("b");amt.textContent=(e.type==="out"?"− ":"+ ")+fmt(e.amount);if(e.type==="out")amt.style.color="var(--red)";
+    var x=document.createElement("button");x.className="del";x.textContent=armed===e.id?"تأكيد المسح؟":"مسح";
+    x.onclick=function(){
+      if(armed===e.id){entries=entries.filter(function(k){return k.id!==e.id});armed=null;persist()}
+      else{armed=e.id}
+      render();
+    };
+    r.appendChild(i);r.appendChild(amt);r.appendChild(x);l.appendChild(r);
+  });
+}
+
+$("save").onclick=function(){
+  var v=parseFloat($("amt").value);
+  if(!(v>0)){$("err").textContent="اكتب المبلغ الأول";return}
+  $("err").textContent="";
+  entries.push({id:Date.now()+Math.random().toString(36).slice(2,6),date:today(),method:sel,type:typ,amount:v,note:$("note").value.trim()});
+  persist();$("amt").value="";$("note").value="";armed=null;render();
+};
+$("t1").onclick=function(){view="today";$("t1").className="sel";$("t2").className="";render()};
+$("t2").onclick=function(){view="all";$("t2").className="sel";$("t1").className="";render()};
+
+function drawTypes(){var box=$("types");box.innerHTML="";[["in","استلام فلوس"],["out","تحويل فلوس (شراء)"]].forEach(function(t){var b=document.createElement("button");b.className="m"+(t[0]===typ?" sel":"")+(t[0]==="out"?" o":"");b.textContent=t[1];b.onclick=function(){typ=t[0];drawTypes()};box.appendChild(b)});$("save").textContent=typ==="out"?"تسجيل التحويل":"تسجيل"}
+load();drawTypes();drawMethods();render();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
